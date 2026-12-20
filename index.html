@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlRoot">
+<head>
+<meta charset="UTF-8">
+<title>Ibtid's Hearth & Spice — Freshly Cooked Daily</title>
+<meta name="claude:search" content="A warm, editorial-style food ordering menu for a neighborhood kitchen called Ibtid's Hearth & Spice, with an English/Bengali language toggle and real dish photography. Browse 18 real dishes by station, filter and search, customize a dish in a modal, and check out through a slide-out order bag with promo codes, tips, and a printed-receipt style order confirmation.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="utility"><div class="wrap">
+  <span><span class="status-dot"></span><span id="kitchenStatus">Kitchen Open · Lunch prep cutoff 2:30 PM</span></span>
+  <select class="zone-select" id="zoneSelect">
+    <option value="60">Dhanmondi (ধানমন্ডি) — ৳60 delivery</option>
+    <option value="50">Mohammadpur (মোহাম্মদপুর) — ৳50 delivery</option>
+    <option value="70">Banani (বনানী) — ৳70 delivery</option>
+    <option value="40">Lalmatia (লালমাটিয়া) — ৳40 delivery</option>
+    <option value="80">Uttara (উত্তরা) — ৳80 delivery</option>
+  </select>
+  <button class="lang-toggle" id="langToggle">বাং / EN</button>
+  <button class="bag-btn" id="openBagTop"><span id="bagLabelText">Order Bag</span> <span class="bag-count" id="bagCount">0</span></button>
+  <span class="credit">Design by : Ibtid</span>
+</div></div>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="hero-note" id="heroNote">A note from Chef Ibtid</p>
+    <h1 id="heroH1">Cooked slow this morning, sent to you still warm.</h1>
+    <p class="lede" id="heroLede">We cook in small batches, starting before sunrise, so nothing sits under a heat lamp waiting for an order. If a dish runs out at lunch, it's because we didn't cut corners to stretch it — we just made what the pot could hold.</p>
+    <div class="special-card"><b id="specialLabel">Today's special:</b> <span id="specialText">Smoked Beef Tehari, slow-charred over coconut husk, with a side of raw mango shutki. Limited batch — goes fast after 1 PM.</span></div>
+    <button class="cta-primary" id="ctaBrowse">Browse Today's Menu</button>
+  </div>
+  <div>
+    <div class="hero-frame">
+      <img class="hero-plate" src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=900&q=70&auto=format&fit=crop" alt="Bowl of biryani rice with meat" onerror="this.style.background='linear-gradient(135deg,#C9683B 0%,#A8431E 45%,#7a2f15 100%)'; this.removeAttribute('src');">
+      <p class="hero-cap" id="heroCap">Today's batch: Smoked Beef Tehari &amp; Kachchi</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="filterbar"><div class="wrap" id="filterWrap">
+  <button class="chip active" data-cat="All" id="chipAll">All</button>
+  <button class="chip" data-cat="Rice & Biryani" id="chipRice">Rice &amp; Biryani</button>
+  <button class="chip" data-cat="Wood-Fired Grill" id="chipGrill">Wood-Fired Grill</button>
+  <button class="chip" data-cat="Homestyle Curries" id="chipCurry">Homestyle Curries</button>
+  <button class="chip" data-cat="Sides & Breads" id="chipSides">Sides &amp; Breads</button>
+  <button class="chip" data-cat="Drinks & Desserts" id="chipDrinks">Drinks &amp; Desserts</button>
+  <button class="toggle" id="toggleAvail">Available Now</button>
+  <button class="toggle" id="toggleSpicy">Spicy</button>
+  <button class="toggle" id="toggleUnder300">Under ৳300</button>
+  <input class="search-input" id="searchInput" placeholder="Search dishes…">
+</div></div>
+
+<section class="menu-section" id="menu"><div class="wrap">
+  <div class="grid" id="dishGrid"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b id="footerHoursTitle">Hours</b><br><span id="footerHoursText">Mon–Sat, 11:30 AM – 9:30 PM<br>Closed Fridays before Jummah (11 AM–2 PM)</span></div>
+  <div><b id="footerKitchenTitle">Kitchen</b><br><span id="footerKitchenText">House 14, Road 7, Dhanmondi<br>Dhaka 1209, Bangladesh</span></div>
+  <div><b id="footerContactTitle">Contact</b><br><span id="footerContactText">+880 1XXX-XXXXXX<br>Allergy note: dishes may contain mustard oil, nuts, dairy — ask us before ordering</span></div>
+  <div class="credit" id="footerCreditText">© Ibtid's Hearth &amp; Spice — Freshly cooked daily, delivered warm from our kitchen to your table. Design by : Ibtid</div>
+  <div class="photo-credit">Food photography: biryani photo by Mario Raj / Unsplash License · kebab photo via Pixabay License · curry, paratha &amp; firni photos via Wikimedia Commons (CC BY-SA), served through Commons' Special:FilePath hotlink endpoint</div>
+</div></footer>
+
+<!-- Dish Modal -->
+<div class="overlay" id="dishOverlay"><div class="modal">
+  <button class="close-x" id="closeModal">✕</button>
+  <span class="station" id="mStation"></span>
+  <h2 id="mName"></h2>
+  <p class="desc" id="mDesc"></p>
+  <p class="field-label" id="modalPortionLabel">Portion size</p>
+  <div class="opt-row" id="mPortion"></div>
+  <p class="field-label" id="modalAddonLabel">Add-ons</p>
+  <div class="opt-row" id="mAddons"></div>
+  <p class="field-label" id="modalSpiceLabel">Spice preference</p>
+  <div class="opt-row" id="mSpice"></div>
+  <p class="field-label" id="modalNoteLabel">Kitchen note</p>
+  <input class="note-input" id="mNote" placeholder="e.g. less oil, no coriander">
+  <div class="modal-footer">
+    <span class="price tabular" id="mPrice"></span>
+    <button class="add-btn" id="mAddToBag">Add to Bag</button>
+  </div>
+</div></div>
+
+<!-- Cart Drawer -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head"><h3 class="disp" id="drawerTitle" style="margin:0;">Your Order Bag</h3><button class="close-x" style="position:static;" id="closeDrawer">✕</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
